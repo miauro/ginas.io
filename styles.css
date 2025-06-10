@@ -1,0 +1,90 @@
+/* Fuente base */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #121212;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Contenedor principal */
+.main-screen {
+  padding: 20px;
+  background-color: #171717;
+  width: 400px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Títulos */
+h1 {
+  color: white;
+  font-weight: 400;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: white;
+  font-weight: 400;
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.ex-title{
+  padding-bottom: 20px;
+}
+
+/* Serie */
+.serie {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #4D4D4D;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 20px;
+  background-color: #171717;
+}
+
+.serie .reps h2,
+.serie .peso h2 {
+  margin: 0;
+}
+
+.serie .reps,
+.serie .peso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.botones{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+button{
+  border: 1px solid #4D4D4D;
+  width: 50%;
+  border-radius: 10px;
+  padding: 10px 20px;
+  color: white;
+  font-weight: 400;
+  font-size: 20px;
+  background-color: transparent;
+  align-items: center;
+}
+
+.anterior {
+  background: url("resources/prev-button.svg") no-repeat left center;
+  background-size: 20px;
+
+}
+
+.siguiente img{
+  padding-left: 8px;  
+}

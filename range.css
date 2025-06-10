@@ -1,0 +1,75 @@
+ 
+/* General */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 2px;
+    border-radius: 3px;
+    background: transparent;
+    outline: none;
+  }
+  
+  /* WebKit: Track */
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: #DCCA0C 50%;
+    border-radius: 3px;
+  }
+  
+  /* WebKit: Thumb */
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    background: #DCCA0C;
+    border-radius: 50%;
+    margin-top: -4px;
+    cursor: pointer;
+  }
+  
+  /* Firefox */
+  input[type="range"]::-moz-range-track {
+    height: 2px;
+    background: #242424;
+    border-radius: 3px;
+  }
+  
+  input[type="range"]::-moz-range-progress {
+    height: 6px;
+    background: #DCCA0C;
+    border-radius: 3px;
+  }
+  
+  input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #DCCA0C;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  
+  /* ——————————————
+     Slider con “progreso”
+     —————————————— */
+     input[type="range"] {
+      /* Color por defecto del track (derecha) */
+      background-color: #242424;
+      /* La parte “rellena” será esta imagen-de-fondo */
+      background-image: linear-gradient(
+        to right,
+        #DCCA0C 0%,
+        #DCCA0C var(--percent, 0%),
+        #242424 var(--percent, 0%),
+        #242424 100%
+      );
+      background-repeat: no-repeat;
+    }
+    
+    /* Hacemos transparente el track real en WebKit,
+       para que sólo se vea nuestro background en el input */
+    input[type="range"]::-webkit-slider-runnable-track {
+      background: transparent;
+    }
+  
+  /* Alineación de etiquetas y números */
+ 
