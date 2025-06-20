@@ -67,7 +67,11 @@ h2 {
   gap: 10px;
 }
 
-button{
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
   border: 1px solid #4D4D4D;
   width: 50%;
   border-radius: 10px;
@@ -76,15 +80,22 @@ button{
   font-weight: 400;
   font-size: 20px;
   background-color: transparent;
-  align-items: center;
 }
 
-.anterior {
-  background: url("resources/prev-button.svg") no-repeat left center;
-  background-size: 20px;
-
+.anterior::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+  background: url("resources/prev-button.svg") no-repeat center/contain;
 }
 
-.siguiente img{
-  padding-left: 8px;  
+.siguiente::after {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  margin-left: 12px;
+  background: url("resources/next-button.svg") no-repeat center/contain;
 }

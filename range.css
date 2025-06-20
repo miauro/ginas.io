@@ -45,7 +45,7 @@ input[type="range"] {
     height: 14px;
     background: #DCCA0C;
     border-radius: 50%;
-    cursor: pointer;
+    cursor: pointer; 
   }
   
   /* ——————————————
