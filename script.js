@@ -1,79 +1,63 @@
-// script.js
-
-// Calcula y aplica el fondo “progresivo” al slider
+// — Slider “progresivo”
 function actualizarFondo(slider) {
-    const min = +slider.min;
-    const max = +slider.max;
-    const val = +slider.value;
-    const pct = ((val - min) / (max - min)) * 100;
-    slider.style.setProperty('--percent', pct + '%');
-  }
-  
-  // Función genérica para vincular slider > campo de texto + fondo
-  function vincularSlider(sliderSelector, targetSelector, suffix = '') {
-    document.querySelectorAll(sliderSelector).forEach(input => {
-      // Inicializa fondo y texto
-      actualizarFondo(input);
-      const serie = input.closest('.serie');
-      serie.querySelector(targetSelector).textContent = input.value + suffix;
-  
-      // Al mover...
-      input.addEventListener('input', e => {
-        // 1) Actualiza texto
-        serie.querySelector(targetSelector).textContent = e.target.value + suffix;
-        // 2) Actualiza fondo
-        actualizarFondo(e.target);
-      });
+  const min = +slider.min, max = +slider.max, val = +slider.value;
+  const pct = ((val - min) / (max - min)) * 100;
+  slider.style.setProperty('--percent', pct + '%');
+}
+
+function vincularSlider(sel, tgt, suf = '') {
+  document.querySelectorAll(sel).forEach(input => {
+    actualizarFondo(input);
+    const serie = input.closest('.serie');
+    serie.querySelector(tgt).textContent = input.value + suf;
+    input.addEventListener('input', e => {
+      serie.querySelector(tgt).textContent = e.target.value + suf;
+      actualizarFondo(e.target);
     });
-  }
-  
-  // Slider de reps
-  vincularSlider('.slider-reps input', '.rep-num');
-  
-  // Slider de peso
-  vincularSlider('.slider-peso input', '.peso-num', 'kg');
-
-  // 4) Enviar los datos al endpoint de Apps Script
-function enviarDatos() {
-  const hoy = new Date().toISOString().slice(0,10); // "2025-06-19"
-
-  // Recogemos los valores de cada serie
-  const reps = [];
-  const pesos = [];
-  document.querySelectorAll('.serie').forEach(serie => {
-    const rep = +serie.querySelector('.rep-num').textContent;
-    const peso = parseFloat(serie.querySelector('.peso-num').textContent);
-    reps.push(rep);
-    pesos.push(peso);
-  });
-
-  const payload = { fecha: hoy, reps, pesos };
-
-  fetch('https://script.google.com/macros/s/AKfycbxdYUXEzZ7qSd0RNK_F_Y3XViTvhgM1yQxMGdjoBGOkZK0b00hgaAAoHo0BdYQulKyAug/exec', {
-    method: 'POST',
-    mode: 'cors',                     // permite CORS
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
-  })
-  .then(res => {
-    if (!res.ok) throw new Error(res.status);
-    return res.json();
-  })
-  .then(json => {
-    if (json.result === 'success') {
-      alert('Datos guardados.');
-    } else {
-      throw new Error(json.message);
-    }
-  })
-  .catch(err => {
-    console.error(err);
-    alert('Error guardando: ' + err);
   });
 }
 
-// 5) Vincular el botón “Siguiente”
-document.querySelector('.siguiente').addEventListener('click', () => {
-  enviarDatos();
-  // aquí puedes avanzar de pantalla, si tienes lógica de “pasar de serie”
+vincularSlider('.slider-reps input', '.rep-num');
+vincularSlider('.slider-peso input', '.peso-num', 'kg');
+
+// — Fecha local en formato YYYY-MM-DD
+function getLocalYYYYMMDD() {
+  const d  = new Date();
+  const yy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yy}-${mm}-${dd}`;
+}
+
+// — Envío a Apps Script
+function enviarDatos() {
+  const hoy = getLocalYYYYMMDD();
+  const reps  = [], pesos = [];
+  document.querySelectorAll('.serie').forEach(serie => {
+    reps.push(+serie.querySelector('.rep-num').textContent);
+    pesos.push(parseFloat(serie.querySelector('.peso-num').textContent));
+  });
+
+  google.script.run
+    .withSuccessHandler(() => alert('Datos guardados'))
+    .withFailureHandler(err => alert('Error: ' + err.message))
+    .guardarSesion({ fecha: hoy, reps, pesos });
+}
+
+// Asocia el envío al botón
+document.querySelector('.siguiente')
+        .addEventListener('click', enviarDatos);
+
+// — Mostrar último registro al cargar —
+window.addEventListener('DOMContentLoaded', () => {
+  google.script.run
+    .withSuccessHandler(data => {
+      document.querySelector('.last-rep-1')   .textContent = data.reps[0];
+      document.querySelector('.last-weight-1').textContent = data.pesos[0];
+      document.querySelector('.last-rep-2')   .textContent = data.reps[1];
+      document.querySelector('.last-weight-2').textContent = data.pesos[1];
+      document.querySelector('.last-rep-3')   .textContent = data.reps[2];
+      document.querySelector('.last-weight-3').textContent = data.pesos[2];
+    })
+    .getLastSession();
 });

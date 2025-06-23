@@ -1,76 +1,103 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8">
-    <title>Press banca</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="range.css">
-  </head>
-  <body>
-    <div class="main-screen">
-      <h1 class="ex-title">Press banca</h1>
+<head>
+  <meta charset="UTF-8">
+  <title>Press banca</title>
+  <base target="_top">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="range.css">
+</head>
+<body>
+  <div class="main-screen">
+    <h1 class="ex-title">Press banca</h1>
+  
+    <!-- Last record -->
+    <div class="last-record">
+      <p class="last-record-title">Último registro:</p>
+      <!-- LR Serie 1 -->
+      <div class="last-record-content">
+      <div class="last-record-line">
+        <p class="last-rep-1">12</p>
+        <p>con</p>
+            <p class="last-weight-1">50</p>
+          </div>
 
-      <div class="serie">
-        <div class="reps">
-          <h2>Reps</h2>
-          <h2 class="rep-num">12</h2>
-        </div>
-        <div class="slider-reps">
-          <input type="range" id="slider-reps-1" value="12" min="0" max="20">
-        </div>
-        <div class="peso">
-          <h2>Peso</h2>
-          <h2 class="peso-num">50kg</h2>
-        </div>
-        <div class="slider-peso">
-          <input type="range" id="slider-peso-1" value="50" min="0" max="150">
-        </div>
+          <!-- LR Serie 2 -->
+          <div class="last-record-line">
+            <p class="last-rep-2">12</p>
+            <p>con</p>
+            <p class="last-weight-2">50</p>
+          </div>
+
+          <!-- LR Serie 3 -->
+          <div class="last-record-line">
+            <p class="last-rep-3">12</p>
+            <p>con</p>
+            <p class="last-weight-3">50</p>
+          </div>
+    </div>
+  </div>
+    <!-- Serie 1 -->
+    <div class="serie">
+      <div class="reps">
+        <h2>Reps</h2>
+        <h2 class="rep-num">12</h2>
       </div>
-
-      <div class="serie">
-        <div class="reps">
-          <h2>Reps</h2>
-          <h2 class="rep-num">12</h2>
-        </div>
-        <div class="slider-reps">
-          <input type="range" id="slider-reps-2" value="12" min="0" max="20">
-        </div>
-        <div class="peso">
-          <h2>Peso</h2>
-          <h2 class="peso-num">50kg</h2>
-        </div>
-        <div class="slider-peso">
-          <input type="range" id="slider-peso-2" value="50" min="0" max="150">
-        </div>
+      <div class="slider-reps">
+        <input type="range" value="0" min="0" max="20">
       </div>
-
-      <div class="serie">
-        <div class="reps">
-          <h2>Reps</h2>
-          <h2 class="rep-num">12</h2>
-        </div>
-        <div class="slider-reps">
-          <input type="range" id="slider-reps-3" value="12" min="0" max="20">
-        </div>
-        <div class="peso">
-          <h2>Peso</h2>
-          <h2 class="peso-num">50kg</h2>
-        </div>
-        <div class="slider-peso">
-          <input type="range" id="slider-peso-3" value="50" min="0" max="150">
-        </div>
+      <div class="peso">
+        <h2>Peso</h2>
+        <h2 class="peso-num">50kg</h2>
       </div>
-
-      <div class="botones">
-        <button class="anterior">
-          Anterior
-        </button>
-        <button class="siguiente">
-          Siguiente
-          
-        </button>
+      <div class="slider-peso">
+        <input type="range" value="0" min="0" max="150">
       </div>
     </div>
-    <script src="script.js"></script>
-  </body>
+
+    <!-- Serie 2 -->
+    <div class="serie">
+      <div class="reps">
+        <h2>Reps</h2>
+        <h2 class="rep-num">12</h2>
+      </div>
+      <div class="slider-reps">
+        <input type="range" value="0" min="0" max="20">
+      </div>
+      <div class="peso">
+        <h2>Peso</h2>
+        <h2 class="peso-num">50kg</h2>
+      </div>
+      <div class="slider-peso">
+        <input type="range" value="0" min="0" max="150">
+      </div>
+    </div>
+
+    <!-- Serie 3 -->
+    <div class="serie">
+      <div class="reps">
+        <h2>Reps</h2>
+        <h2 class="rep-num">12</h2>
+      </div>
+      <div class="slider-reps">
+        <input type="range" value="0" min="0" max="20">
+      </div>
+      <div class="peso">
+        <h2>Peso</h2>
+        <h2 class="peso-num">50kg</h2>
+      </div>
+      <div class="slider-peso">
+        <input type="range" value="0" min="0" max="150">
+      </div>
+    </div>
+
+    <!-- Botones -->
+    <div class="botones">
+      <button class="anterior">Anterior</button>
+      <button class="siguiente">Siguiente</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
