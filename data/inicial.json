@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "updatedAt": "1970-01-01T00:00:00.000Z",
+  "tests": [
+    { "bloque": 1, "fecha": "2026-12-10", "dominadasMax": 10, "rm3LastradaKg": 15, "cuerdaCortaSeg": 4.0 }
+  ],
+  "calentamiento": [
+    "5' bici o remo suave",
+    "Movilidad hombro, escápula y cadera",
+    "Colgado activo 2x20\" + retracciones escapulares 2x8",
+    "Face pull con goma 2x15 + rotaciones externas 2x12",
+    "2 series de aproximación antes del primer ejercicio fuerte"
+  ],
+  "catalogoCircuitos": [
+    { "id": 1, "vueltas": 4, "estaciones": ["3 V's con lastre (6 tramos)", "10 slam ball burpees", "Sprint 50 m", "Vuelta trotando"] },
+    { "id": 2, "vueltas": 3, "estaciones": ["10 thrusters", "10 dominadas", "10 man maker (fase suelo)", "20 hollow rocks"] },
+    { "id": 3, "vueltas": 3, "estaciones": ["10 devil press", "10 broad jumps", "10 thrusters", "10 dominadas supinas"] },
+    { "id": 4, "vueltas": 3, "estaciones": ["2 V's con lastre", "10 burpees", "2 V's con lastre", "20 flexiones"] },
+    { "id": 5, "vueltas": 3, "estaciones": ["10 zancadas con salto", "2 V's", "10 thrusters", "10 T2B"] },
+    { "id": 6, "vueltas": 3, "estaciones": ["10 slam burpees", "10 dominadas", "10 DB snatch", "15 hollow rocks"] },
+    { "id": 7, "vueltas": 3, "estaciones": ["10 wall balls", "10 zancadas", "15 sit-ups", "20 saltos al banco sueco"] }
+  ],
+  "descansos": [],
+  "peso": [
+    { "fecha": "2026-12-14", "kg": 72.2 }
+  ],
+  "bloques": [
+    {
+      "numero": 2,
+      "fase": "base",
+      "fechaInicio": "2026-12-14",
+      "semanas": [ { "id": 1, "n": 1 }, { "id": 2, "n": 2 }, { "id": 3, "n": 3 }, { "id": 4, "n": 4 } ],
+      "sesiones": {
+        "L": [
+          { "id": "cuerda-corta-L", "nombre": "Cuerda corta", "rol": "fijo", "formato": "cuerda", "salidas": 3, "cronos": 3, "descanso": "4-5'", "notas": "Apuntar cronos" },
+          { "id": "dominada-lastrada", "nombre": "Dominada lastrada", "rol": "fijo", "formato": "series_reps_carga", "series": 5, "reps": 3, "descanso": "3'", "notas": "Estricta, al pecho, subiendo rápido" },
+          { "id": "sentadilla", "nombre": "Sentadilla", "rol": "fijo", "formato": "series_reps_carga", "series": 4, "reps": 6, "descanso": "2'30\"" },
+          { "id": "press-banca", "nombre": "Press banca", "rol": "fijo", "formato": "series_reps_carga", "series": 4, "reps": 6, "descanso": "2'30\"" },
+          { "id": "remo-una-mano", "nombre": "Remo a una mano", "rol": "libre", "formato": "series_reps_cada_lado", "series": 3, "reps": 10, "descanso": "1'30\"" },
+          { "id": "curl-abs-barra", "nombre": "Curl bíceps + abs en barra", "rol": "libre", "formato": "superserie", "series": 3, "reps": [12, 12], "descanso": "1'", "notas": "T2B y parabrisas" }
+        ],
+        "X": [
+          { "id": "cuerda-corta-X", "nombre": "Cuerda corta", "rol": "fijo", "formato": "cuerda", "salidas": 3, "cronos": 3, "descanso": "4-5'" },
+          { "id": "dominadas-volumen", "nombre": "Dominadas sin lastre", "rol": "fijo", "formato": "series_reps", "series": 5, "descanso": "2'", "notas": "Mismo agarre todo el bloque" },
+          { "id": "bulgara", "nombre": "Sentadilla búlgara", "rol": "libre", "formato": "series_reps_cada_lado", "series": 3, "reps": 10, "descanso": "1'30\"" },
+          { "id": "fondos", "nombre": "Fondos en paralelas", "rol": "libre", "formato": "series_reps", "series": 3, "reps": 10, "descanso": "1'30\"" },
+          { "id": "circuito-X", "nombre": "Circuito", "rol": "libre", "formato": "circuito", "descanso": "2' entre vueltas" }
+        ],
+        "J": [
+          { "id": "abs", "nombre": "Sesión de abs", "rol": "libre", "formato": "bloque_libre" },
+          { "id": "tirones-salida", "nombre": "Tirones de salida con lastre", "rol": "fijo", "formato": "series_por_lado_alterno", "series": 4, "reps": 3, "descanso": "2'30\"", "notas": "Orden I, D, I, D" },
+          { "id": "tracciones-polea", "nombre": "Tracciones en polea", "rol": "libre", "formato": "series_reps_carga", "series": 4, "reps": 4, "descanso": "2'", "notas": "4\" isométrico abajo, sentado, pesada" },
+          { "id": "militar-lateral", "nombre": "Press militar + elevación lateral", "rol": "libre", "formato": "superserie", "series": 3, "reps": [8, 12], "descanso": "1'30\"" },
+          { "id": "pm-nordico", "nombre": "Peso muerto + curl nórdico", "rol": "libre", "formato": "superserie", "series": 3, "reps": [6, 4], "descanso": "2'" },
+          { "id": "facepull-pajaros", "nombre": "Face pull + pájaros", "rol": "libre", "formato": "superserie", "series": 3, "reps": [15, 15], "descanso": "1'" },
+          { "id": "antebrazo", "nombre": "Circuito de antebrazo", "rol": "libre", "formato": "bloque_libre" }
+        ]
+      },
+      "progresion": [
+        { "ejercicioId": "dominada-lastrada", "tipo": "carga", "semanas": [
+          { "series": 5, "reps": 3, "kg": 10 },
+          { "series": 5, "reps": 3, "kg": 12.5 },
+          { "series": 5, "reps": 3, "kg": 15 },
+          { "series": 3, "reps": 3, "kg": "semana1" } ] },
+        { "ejercicioId": "dominadas-volumen", "tipo": "reps", "semanas": [
+          { "series": 5, "reps": 5 },
+          { "series": 5, "reps": 6 },
+          { "series": 5, "reps": 7 },
+          { "series": 3, "reps": 5 } ] },
+        { "ejercicioId": "tirones-salida", "tipo": "carga", "semanas": [
+          { "series": 4, "reps": 3, "kg": null },
+          { "series": 4, "reps": 3, "kg": "+2.5" },
+          { "series": 4, "reps": 3, "kg": "+2.5" },
+          { "omitir": true } ] },
+        { "ejercicioId": "sentadilla", "tipo": "carga", "semanas": [
+          { "series": 4, "reps": 6, "kg": 60 },
+          { "series": 4, "reps": 6, "kg": "+2.5" },
+          { "series": 4, "reps": 6, "kg": "+2.5" },
+          { "series": 3, "reps": 5, "kg": "semana1" } ] },
+        { "ejercicioId": "press-banca", "tipo": "carga", "semanas": [
+          { "series": 4, "reps": 6, "kg": 60 },
+          { "series": 4, "reps": 6, "kg": "+2.5" },
+          { "series": 4, "reps": 6, "kg": "+2.5" },
+          { "series": 3, "reps": 5, "kg": "semana1" } ] },
+        { "ejercicioId": "cuerda-corta-L", "tipo": "registro", "semanas": [
+          { "salidas": 3, "cronos": 3 },
+          { "salidas": 3, "cronos": 3 },
+          { "salidas": 3, "cronos": 3 },
+          { "salidas": 3, "cronos": 2 } ] },
+        { "ejercicioId": "cuerda-corta-X", "tipo": "registro", "semanas": [
+          { "salidas": 3, "cronos": 3 },
+          { "salidas": 3, "cronos": 3 },
+          { "salidas": 3, "cronos": 3 },
+          { "salidas": 3, "cronos": 0 } ] }
+      ],
+      "semana4": {
+        "juevesOmitir": ["abs", "tirones-salida", "tracciones-polea", "militar-lateral", "pm-nordico"]
+      }
+    }
+  ],
+  "registros": {
+    "2|1|L": {
+      "bloque": 2, "semanaId": 1, "semana": 1, "dia": "L", "fecha": "2026-12-14",
+      "saltada": false,
+      "calentamiento": [true, true, true, true, true],
+      "ejercicios": {
+        "cuerda-corta-L": { "hecho": true, "obj": { "salidas": 3, "cronos": 3 }, "salidas": [true, true, true], "cronos": [4.0, null, null] },
+        "dominada-lastrada": { "obj": { "series": 5, "reps": 3, "kg": 10 }, "series": [
+          { "kg": 10, "reps": 3, "ok": true }, { "kg": 10, "reps": 3, "ok": true }, { "kg": 10, "reps": 3, "ok": true },
+          { "kg": 10, "reps": 3, "ok": true }, { "kg": 10, "reps": 3, "ok": true } ] },
+        "sentadilla": { "obj": { "series": 4, "reps": 6, "kg": 60 }, "series": [
+          { "kg": 60, "reps": 6, "ok": true }, { "kg": 60, "reps": 6, "ok": true }, { "kg": 60, "reps": 6, "ok": true }, { "kg": 60, "reps": 6, "ok": true } ] },
+        "press-banca": { "obj": { "series": 4, "reps": 6, "kg": 60 }, "series": [
+          { "kg": 60, "reps": 6, "ok": true }, { "kg": 60, "reps": 6, "ok": true }, { "kg": 60, "reps": 6, "ok": true }, { "kg": 60, "reps": 6, "ok": true } ] },
+        "remo-una-mano": { "obj": { "series": 3, "reps": 10 }, "series": [
+          { "kg": 70, "reps": 10, "ok": true }, { "kg": 70, "reps": 10, "ok": true }, { "kg": 70, "reps": 10, "ok": true } ] },
+        "curl-abs-barra": { "hecho": true, "obj": { "series": 3, "reps": [12, 12] }, "series": [] }
+      }
+    }
+  }
+}
